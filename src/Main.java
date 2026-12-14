@@ -3,6 +3,11 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+
+        int[] ids = new int[50];
+        String[] noms = new String[50];
+        int contador = 0;
+        int ultimId = 0;
         int numero = 0;
 
         while (numero != 5) {
@@ -14,13 +19,52 @@ public class Main {
             System.out.println("5. Sortir");
 
             numero = sc.nextInt();
+            sc.nextLine();
 
             switch (numero) {
                 case 1 -> {
-                    System.out.println("Has escollit l'opció que permet crear un nou contacte.");
+                    if (contador < noms.length) {
+                        System.out.print("Nom: ");
+                        String nom = sc.nextLine();
+
+                        ultimId++;
+                        ids[contador] = ultimId;
+                        noms[contador] = nom;
+
+                        System.out.println(ids[contador] + " - " + noms[contador]);
+                        contador++;
+                    }
                 }
                 case 2 -> {
-                    System.out.println("Has escollit l'opció que permet cercar un contacte existent.");
+                    System.out.println("a. Mostrar tots els contactes");
+                    System.out.println("b. Mostrar un contacte");
+                    String op = sc.nextLine();
+
+                    if (op.equals("a")) {
+                        for (int i = 0; i < contador; i++) {
+                            if (noms[i] != null) {
+                                System.out.println(ids[i] + " - " + noms[i]);
+                            }
+                        }
+                    } else if (op.equals("b")) {
+                        System.out.print("ID: ");
+                        int id = sc.nextInt();
+                        sc.nextLine();
+
+                        int idx = -1;
+                        for (int i = 0; i < contador; i++) {
+                            if (noms[i] != null && ids[i] == id) {
+                                idx = i;
+                                break;
+                            }
+                        }
+
+                        if (idx != -1) {
+                            System.out.println(ids[idx] + " - " + noms[idx]);
+                        } else {
+                            System.out.println("No existeix cap contacte amb aquest ID.");
+                        }
+                    }
                 }
                 case 3 -> {
                     System.out.println("Has escollit l'opció que permet actualitzar un contacte.");
